@@ -1,0 +1,70 @@
+### Test health
+GET http://localhost:3001/health/database
+
+### Get all movies
+GET http://localhost:3001/movies
+
+### GET one exisiting movie
+GET http://localhost:3001/movies/1
+
+### GET a missing movies
+GET http://localhost:3001/movies/999
+
+### Create a valid movie
+POST http://localhost:3001/movies
+Content-Type: application/json
+
+{
+    "title": "Proof of working database persistance",
+    "year": 2026,
+    "director": "Rafael"
+}
+
+### create an invalid movie
+POST http://localhost:3001/movies
+Content-Type: application/json
+
+{
+    "year": 2019,
+    "director": "dude"
+}
+
+### replace a movie with PUT
+PUT http://localhost:3001/movies/1
+Content-Type: application/json
+
+{
+    "title": "Inception10",
+    "director": "christoph",
+    "year": 2019
+}
+### PUT with a missing property
+PUT http://localhost:3001/movies/1
+Content-Type: application/json
+
+{
+    "title": "Inception10",
+    "director": "updated"
+}
+### Partially patch movie
+PATCH http://localhost:3001/movies/1
+Content-Type: application/json
+
+{
+    "year": 2001
+}
+
+### Filter and sort
+GET http://localhost:3001/movies?sortBy=year
+
+### Use an invlaid minYear
+GET http://localhost:3001/movies?minYear=10000
+
+### Delete existing movie
+DELETE http://localhost:3001/movies/1
+
+### Delete the same movie again
+DELETE http://localhost:3001/movies/1
+
+### Request an unknown route
+GET http://localhost:3001/UnknownRoute

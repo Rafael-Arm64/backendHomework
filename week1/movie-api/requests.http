@@ -1,0 +1,12 @@
+### Get all movies
+GET http://localhost:3000/movies/
+
+### Create a new movie
+POST http://localhost:3000/movies
+Content-Type: application/json
+
+{
+
+    "director": "nobody"
+
+}

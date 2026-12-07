@@ -1,0 +1,67 @@
+### Register user
+POST http://localhost:3001/auth/register
+Content-Type: application/json
+
+{
+    "email": "regular1@example.com",
+    "password": "testPassword"
+}
+
+### Login as user
+# @name userLogin
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+    "email": "regular1@example.com",
+    "password": "testPassword"
+}
+
+### Read the token from the login response
+@token = {{userLogin.response.body.$.token}}
+
+
+### Login as admin
+# @name adminLogin
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "testPassword"
+}
+
+### Read the token from the login response
+@adminToken = {{adminLogin.response.body.$.token}}
+
+### Public request 
+GET http://localhost:3001/movies
+
+### Protected request WITHOUT token
+POST http://localhost:3001/movies
+Content-Type: application/json
+
+{
+    "title": "inception",
+    "director": "Christopher Nolan",
+    "year": 2010
+}
+
+### Protected request WITH token 
+POST http://localhost:3001/movies
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "title": "authenitced route test",
+    "director": "Christopher Nolan",
+    "year": 2010
+}
+
+### Admin-only DELETE as regular user 
+DELETE http://localhost:3001/movies/5
+Authorization: Bearer {{token}}
+
+### Admin delete movie as admin
+DELETE http://localhost:3001/movies/6
+Authorization: Bearer {{adminToken}}

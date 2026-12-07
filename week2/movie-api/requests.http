@@ -1,0 +1,67 @@
+### Get all movies
+GET http://localhost:3000/movies
+
+### GET one exisiting movie
+GET http://localhost:3000/movies/1
+
+### GET a missing movies
+GET http://localhost:3000/movies/999
+
+### Create a valid movie
+POST http://localhost:3000/movies
+Content-Type: application/json
+
+{
+    "title": "Inception2",
+    "year": 2019,
+    "genre": "Sci-fi"
+}
+
+### create an invalid movie
+POST http://localhost:3000/movies
+Content-Type: application/json
+
+{
+    "year": 2019,
+    "genre": "Sci-fi"
+}
+
+### replace a movie with PUT
+PUT http://localhost:3000/movies/1
+Content-Type: application/json
+
+{
+    "title": "Inception10",
+    "year": 2019,
+    "genre": "Sci-fi"
+}
+### PUT with a missing property
+PUT http://localhost:3000/movies/1
+Content-Type: application/json
+
+{
+    "title": "Inception10",
+    "genre": "Sci-fi"
+}
+### Partially patch movie
+PATCH http://localhost:3000/movies/1
+Content-Type: application/json
+
+{
+    "year": 2001
+}
+
+### Filter by genre and year
+GET http://localhost:3000/movies?sort=genre&year
+
+### Use an invlaid minYear
+GET http://localhost:3000/movies?minYear=10000
+
+### Delete existing movie
+DELETE http://localhost:3000/movies/1
+
+### Delete the same movie again
+DELETE http://localhost:3000/movies/4
+
+### Request an unknown route
+GET http://localhost:3000/UnknownRoute
