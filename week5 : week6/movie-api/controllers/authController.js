@@ -38,7 +38,7 @@ export const login = async (req, res) => {
         return res.status(401).json({ error: "Invalid credentials" });
     }
 
-    const secret = process.env.JWT_SECRET || "fallback secret key";
+    const secret = process.env.JWT_SECRET;
     const token = jwt.sign(
         {
             id: user.id,

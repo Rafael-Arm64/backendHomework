@@ -14,13 +14,16 @@ export const authenticate = (req, res, next) => {
     }
 
     try {
-        const secret = process.env.JWT_SECRET || "fallback secret key";
+        const secret = process.env.JWT_SECRET;
+        if (!secret) {
+        throw new Error("JWT_SECRET is not defined in environment variables");
+}
         const decoded = jwt.verify(token, secret);
 
         req.user = decoded;
 
         next();
-    } catch (erro) {
+    } catch (error) {
         return res.status(401).json({ erro: "Unauthorized: Invalid or expired token" });
     }
 };
